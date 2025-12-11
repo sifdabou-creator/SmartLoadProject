@@ -1,0 +1,153 @@
+html = """
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>SmartLoad Dashboard</title>
+    <meta http-equiv="refresh" content="5">
+
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1f1c2c, #928DAB);
+            color: #fff;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .grid {
+            width: 90%;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+        }
+
+        .device-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .status {
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: white;
+            font-size: 14px;
+        }
+
+        .high {
+            background: #ff4d4d;
+        }
+
+        .normal {
+            background: #4cd137;
+        }
+
+        .row {
+            margin: 10px 0;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .value {
+            font-weight: 600;
+            color: #ffdd57;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>⚡ SmartLoad — Energy Monitoring Dashboard</h1>
+
+    <div class="grid">
+
+    {% for r in results %}
+        <div class="card">
+
+            <div class="device-name">
+                🔌 {{ r.device }}
+            </div>
+
+            <div class="status {{ 'high' if r.status=='High' else 'normal' }}">
+                {{ r.status }}
+            </div>
+
+            <div class="row">
+                <span>Voltage:</span>
+                <span class="value">{{ r.voltage }} V</span>
+            </div>
+
+            <div class="row">
+                <span>Current:</span>
+                <span class="value">{{ r.current }} A</span>
+            </div>
+
+            <div class="row">
+                <span>Power:</span>
+                <span class="value">{{ r.power }} W</span>
+            </div>
+
+            <div class="row">
+                <span>Energy:</span>
+                <span class="value">{{ r.energy }} Wh</span>
+            </div>
+
+            <div class="row">
+                <span>Last Update:</span>
+                <span class="value">{{ r.timestamp }}</span>
+            </div>
+
+            <div class="row">
+                <span>Predicted:</span>
+                <span class="value">{{ r.pred_next_power }} W</span>
+            </div>
+
+        </div>
+    {% endfor %}
+
+    </div>
+
+</body>
+</html>
+"""
